@@ -100,6 +100,37 @@ a { color: var(--accent); }
 
 .footer a { color: var(--muted); }
 
+.lang-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--fg);
+  text-align: center;
+}
+
+.lang-banner-actions { display: flex; align-items: center; gap: 12px; }
+
+.lang-banner-switch { color: var(--accent); font-weight: 600; text-decoration: none; }
+.lang-banner-switch:hover { text-decoration: underline; }
+
+.lang-banner-dismiss {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.lang-banner-dismiss:hover { color: var(--fg); }
+
 /* Home page (marketing) */
 
 .page-home .wrap { max-width: 960px; }
