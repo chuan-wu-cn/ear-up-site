@@ -46,16 +46,16 @@
   if (getPref()) return;
 
   var current = normalize(document.documentElement.lang);
-  var browserLangs = navigator.languages || [navigator.language || ""];
+  // Only the primary language matters here — navigator.languages often lists
+  // several "also accepted" languages (e.g. from a browser's translation
+  // settings) that don't reflect what the visitor actually wants to read.
+  var primaryLang = navigator.language || (navigator.languages && navigator.languages[0]) || "";
   var suggested = null;
 
-  outer:
-  for (var j = 0; j < browserLangs.length; j++) {
-    for (var key in LANGS) {
-      if (key !== current && LANGS[key].match.test(browserLangs[j])) {
-        suggested = key;
-        break outer;
-      }
+  for (var key in LANGS) {
+    if (key !== current && LANGS[key].match.test(primaryLang)) {
+      suggested = key;
+      break;
     }
   }
 
